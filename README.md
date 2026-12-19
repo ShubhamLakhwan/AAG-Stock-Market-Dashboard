@@ -2,7 +2,7 @@
 
 An interactive 4-page Power BI dashboard comparing **Amazon, Apple and Google** stock performance from **January 2000 to March 2023**, covering price trends, trading volume, returns, volatility, moving averages and yearly performance.
 
-![Overview](screenshots/01_overview.jpg)
+![Dashboard demo](screenshots/dashboard_demo.gif)
 
 ## Pages
 
