@@ -1,0 +1,126 @@
+{
+  "version": "1.1.0",
+  "diagrams": [
+    {
+      "ordinal": 0,
+      "scrollPosition": {
+        "x": 56.058468207029783,
+        "y": 21.302217651363712
+      },
+      "nodes": [
+        {
+          "location": {
+            "x": 0,
+            "y": 0
+          },
+          "nodeIndex": "Amazon",
+          "nodeLineageTag": "84cb7da5-7350-4ff0-990b-8e70dc2eacd1",
+          "size": {
+            "height": 248,
+            "width": 234
+          },
+          "zIndex": 5
+        },
+        {
+          "location": {
+            "x": 491.25,
+            "y": 0
+          },
+          "nodeIndex": "Apple",
+          "nodeLineageTag": "9cdaff7a-fa43-414b-8e27-cf7e0a412677",
+          "size": {
+            "height": 248,
+            "width": 234
+          },
+          "zIndex": 1
+        },
+        {
+          "location": {
+            "x": 892.75,
+            "y": 0
+          },
+          "nodeIndex": "Google",
+          "nodeLineageTag": "769fa69a-8ae1-4073-be46-65308e296927",
+          "size": {
+            "height": 248,
+            "width": 234
+          },
+          "zIndex": 2
+        },
+        {
+          "location": {
+            "x": 960.25,
+            "y": 403.75
+          },
+          "nodeIndex": "Microsoft",
+          "nodeLineageTag": "abe53306-1cf2-45fe-b043-2aadd93ba9b3",
+          "size": {
+            "height": 248,
+            "width": 234
+          },
+          "zIndex": 4
+        },
+        {
+          "location": {
+            "x": 0,
+            "y": 400
+          },
+          "nodeIndex": "Netflix",
+          "nodeLineageTag": "a35afbff-121f-4ffe-b2e8-eaa91cbdfa6a",
+          "size": {
+            "height": 248,
+            "width": 234
+          },
+          "zIndex": 3
+        },
+        {
+          "location": {
+            "x": 639.86131067882036,
+            "y": 1015.6270915043332
+          },
+          "nodeIndex": "AAG_Stock",
+          "nodeLineageTag": "f17efdf5-d18e-4e68-924a-485083656a0f",
+          "size": {
+            "height": 248,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1077.9211726626506,
+            "y": 1019.085773559352
+          },
+          "nodeIndex": "DateTable",
+          "nodeLineageTag": "be9fc12e-9823-440d-9e28-b1a8526cbd48",
+          "size": {
+            "height": 200,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 810.86089710510453,
+            "y": 784.62972952050325
+          },
+          "nodeIndex": "Normalized Price",
+          "nodeLineageTag": "26096b02-395d-4149-9226-6fc87d0c9fa6",
+          "size": {
+            "height": 200,
+            "width": 234
+          },
+          "zIndex": 0
+        }
+      ],
+      "name": "All tables",
+      "zoomValue": 71.354072416456,
+      "pinKeyFieldsToTop": false,
+      "showExtraHeaderInfo": false,
+      "hideKeyFieldsWhenCollapsed": false,
+      "tablesLocked": false
+    }
+  ],
+  "selectedDiagram": "All tables",
+  "defaultDiagram": "All tables"
+}

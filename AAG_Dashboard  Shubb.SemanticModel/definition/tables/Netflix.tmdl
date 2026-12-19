@@ -1,0 +1,103 @@
+table Netflix
+	lineageTag: a35afbff-121f-4ffe-b2e8-eaa91cbdfa6a
+
+	column Open
+		dataType: double
+		lineageTag: aa0bc9b1-2135-40bf-ae34-106b407fe108
+		summarizeBy: sum
+		sourceColumn: Open
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column High
+		dataType: double
+		lineageTag: 8b35db5d-fbc7-4be2-a605-ae422f421582
+		summarizeBy: sum
+		sourceColumn: High
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Low
+		dataType: double
+		lineageTag: 42ba063c-1845-430f-b451-1eafd3aa121e
+		summarizeBy: sum
+		sourceColumn: Low
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Close
+		dataType: double
+		lineageTag: e38616c3-62aa-4125-962e-acf147c897df
+		summarizeBy: sum
+		sourceColumn: Close
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Adj Close'
+		dataType: double
+		lineageTag: a2c0aef4-4c8d-4d6c-82b4-2fcc2723f681
+		summarizeBy: sum
+		sourceColumn: Adj Close
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Volume
+		dataType: int64
+		formatString: 0
+		lineageTag: 666f0bfa-59a6-4ad6-b6cf-09de016031ea
+		summarizeBy: sum
+		sourceColumn: Volume
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column Date
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 3a94e1ed-08e3-439a-9f35-4d4a14bd7eca
+		summarizeBy: none
+		sourceColumn: Date
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	partition Netflix = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents("C:\Users\Dell\Desktop\POWER_BI Project\Netflix.csv"),[Delimiter=",", Columns=7, Encoding=1252, QuoteStyle=QuoteStyle.None]),
+				    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"Open", type number}, {"High", type number}, {"Low", type number}, {"Close", type number}, {"Adj Close", type number}, {"Volume", Int64.Type}, {"Date", type date}})
+				in
+				    #"Changed Type"
+
+	changedProperty = IsHidden
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

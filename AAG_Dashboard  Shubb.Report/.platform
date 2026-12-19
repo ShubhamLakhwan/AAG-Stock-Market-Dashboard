@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Report",
+    "displayName": "AAG_Dashboard  Shubb"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "a4db2235-32e1-4283-958e-4468a3849da1"
+  }
+}

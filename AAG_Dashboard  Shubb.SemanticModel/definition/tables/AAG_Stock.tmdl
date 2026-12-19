@@ -1,0 +1,105 @@
+table AAG_Stock
+	lineageTag: f17efdf5-d18e-4e68-924a-485083656a0f
+
+	column Open
+		dataType: double
+		lineageTag: eb06eda2-0193-48a4-a149-f124abd7aa3e
+		summarizeBy: sum
+		sourceColumn: Open
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column High
+		dataType: double
+		lineageTag: 65acedfb-8b63-49af-b019-eec790762dcd
+		summarizeBy: sum
+		sourceColumn: High
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Low
+		dataType: double
+		lineageTag: 8af8e2bc-9310-4e92-be14-f4a76d3bdaa0
+		summarizeBy: sum
+		sourceColumn: Low
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Close
+		dataType: double
+		lineageTag: b17d0db9-6aee-480c-9d60-683dc71cfca4
+		summarizeBy: sum
+		sourceColumn: Close
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Adj Close'
+		dataType: double
+		lineageTag: 818d6dd7-6d93-460c-9278-b45a69285d1a
+		summarizeBy: sum
+		sourceColumn: Adj Close
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Volume
+		dataType: int64
+		formatString: 0
+		lineageTag: 4af66a7e-82de-4579-a802-c7d049317486
+		summarizeBy: sum
+		sourceColumn: Volume
+
+		annotation SummarizationSetBy = Automatic
+
+	column Date
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 80f3bb3a-fbeb-4056-95e2-acd5267e7ae1
+		summarizeBy: none
+		sourceColumn: Date
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column Company_id
+		dataType: string
+		lineageTag: a95fcd2a-9078-4047-9e78-9dc3c96bf338
+		summarizeBy: none
+		sourceColumn: Company_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Normalized Price' =
+			
+			VAR FirstPrice = CALCULATE(MIN(AAG_Stock[Close]), FIRSTDATE(DateTable[Stock_Date]))
+			RETURN DIVIDE(AAG_Stock[Close], FirstPrice) * 100
+		lineageTag: e3517164-b6cc-442c-9358-afd7d3cf0bc8
+		summarizeBy: sum
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition AAG_Stock = m
+		mode: import
+		source =
+				let
+				    Source = Table.Combine({Google, Amazon, Apple}),
+				    #"Reordered Columns" = Table.ReorderColumns(Source,{"Company_id", "Open", "High", "Low", "Close", "Adj Close", "Volume", "Date"})
+				in
+				    #"Reordered Columns"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

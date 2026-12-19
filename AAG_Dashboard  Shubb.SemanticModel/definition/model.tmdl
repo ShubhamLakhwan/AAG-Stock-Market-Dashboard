@@ -1,0 +1,29 @@
+model Model
+	culture: en-US
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: en-IN
+	valueFilterBehavior: independent
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation __PBI_TimeIntelligenceEnabled = 1
+
+annotation PBI_QueryOrder = ["Amazon","Apple","Google","Microsoft","Netflix","AAG_Stock"]
+
+annotation PBI_ProTooling = ["DevMode"]
+
+ref table Amazon
+ref table DateTableTemplate_7025b8f6-5154-4fa1-8685-23b0ea82007c
+ref table Apple
+ref table Google
+ref table LocalDateTable_64b473de-7293-4b19-b19c-3fd1add15010
+ref table Microsoft
+ref table Netflix
+ref table AAG_Stock
+ref table DateTable
+ref table LocalDateTable_71135612-38a9-402e-941a-9907e55e4543
+ref table 'Normalized Price'
+
+ref cultureInfo en-US
+

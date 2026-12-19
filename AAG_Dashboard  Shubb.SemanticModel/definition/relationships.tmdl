@@ -1,0 +1,80 @@
+relationship 9ee1afc8-7217-4383-9c80-67c7c5bc949b
+	joinOnDateBehavior: datePartOnly
+	fromColumn: Google.Date
+	toColumn: LocalDateTable_64b473de-7293-4b19-b19c-3fd1add15010.Date
+
+relationship d2f4dd8e-c6cd-b107-5082-ac1977082a54
+	crossFilteringBehavior: bothDirections
+	fromCardinality: one
+	fromColumn: Amazon.Date
+	toColumn: Google.Date
+
+relationship 536ee9f3-08a1-e3cc-3557-f4e5423b9435
+	crossFilteringBehavior: bothDirections
+	fromCardinality: one
+	fromColumn: Microsoft.Date
+	toColumn: Netflix.Date
+
+relationship eaf5052e-1d5a-1bcb-89c6-b5543ab48d2c
+	crossFilteringBehavior: bothDirections
+	fromCardinality: one
+	fromColumn: Netflix.Date
+	toColumn: Amazon.Date
+
+relationship c1de429f-d3e0-6ab5-06ea-3838f5df5f58
+	crossFilteringBehavior: bothDirections
+	fromCardinality: one
+	fromColumn: Amazon.Date
+	toColumn: Apple.Date
+
+relationship 03124d15-9f8d-5725-ba12-1714e5a0b51e
+	isActive: false
+	crossFilteringBehavior: bothDirections
+	fromCardinality: one
+	fromColumn: Microsoft.Date
+	toColumn: Google.Date
+
+relationship 6d261e9e-fa6f-17ab-9da0-d16f21a216f7
+	isActive: false
+	crossFilteringBehavior: bothDirections
+	fromCardinality: one
+	fromColumn: Apple.Date
+	toColumn: Google.Date
+
+relationship dd2dc25c-ff52-7961-3221-fff7ed4baeb2
+	isActive: false
+	crossFilteringBehavior: bothDirections
+	fromCardinality: one
+	fromColumn: Microsoft.Date
+	toColumn: Apple.Date
+
+relationship fd792e97-b34b-ac0e-f967-db602b2b4404
+	isActive: false
+	crossFilteringBehavior: bothDirections
+	fromCardinality: one
+	fromColumn: Netflix.Date
+	toColumn: Google.Date
+
+relationship 0248cc4c-b188-78e7-cab7-d747476e6e49
+	isActive: false
+	crossFilteringBehavior: bothDirections
+	fromCardinality: one
+	fromColumn: Amazon.Date
+	toColumn: Microsoft.Date
+
+relationship 7010f292-5750-66bd-22e3-31bfe2069a92
+	isActive: false
+	crossFilteringBehavior: bothDirections
+	fromCardinality: one
+	fromColumn: Apple.Date
+	toColumn: Netflix.Date
+
+relationship ec701850-6fac-401b-9c44-9f4bf5c1f518
+	joinOnDateBehavior: datePartOnly
+	fromColumn: DateTable.Stock_Date
+	toColumn: LocalDateTable_71135612-38a9-402e-941a-9907e55e4543.Date
+
+relationship 6e63682e-59b8-4c3c-908b-06b201412ec1
+	fromColumn: AAG_Stock.Date
+	toColumn: DateTable.Stock_Date
+

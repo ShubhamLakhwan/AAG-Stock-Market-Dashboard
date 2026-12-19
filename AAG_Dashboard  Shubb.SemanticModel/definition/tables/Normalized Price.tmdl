@@ -1,0 +1,143 @@
+table 'Normalized Price'
+	lineageTag: 26096b02-395d-4149-9226-6fc87d0c9fa6
+
+	measure 'Latest Close' = CALCULATE(MAX(AAG_Stock[Close]), LASTDATE(DateTable[Stock_Date]))
+		lineageTag: c9b90607-8466-4c0a-9c93-691a2a716587
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'First Close' = CALCULATE(MIN(AAG_Stock[Close]), FIRSTDATE(DateTable[Stock_Date]))
+		lineageTag: 66bc451d-574a-444c-a07c-c3d7c5fa7707
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Total Return %' =
+			
+			VAR FC = [First Close]
+			VAR LC = [Latest Close]
+			RETURN IF(ISBLANK(FC) || FC = 0, BLANK(), DIVIDE(LC - FC, FC))
+		lineageTag: 514d10e6-91bd-49aa-96e0-28eeb77a0eb2
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure Years = DATEDIFF(MIN(DateTable[Stock_Date]), MAX(DateTable[Stock_Date]), YEAR)
+		formatString: 0
+		lineageTag: 35a1e82e-7369-403f-93e0-359de098a666
+
+	measure 'Avg Annual Return %' =
+			
+			VAR TR = [Total Return %]
+			VAR Yrs = [Years]
+			RETURN IF(ISBLANK(TR) || ISBLANK(Yrs) || Yrs <= 0, BLANK(), DIVIDE(TR, Yrs))
+		lineageTag: f753990d-efe1-4fe8-afce-7b127dbe0ae7
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Avg Daily Return %' = AVERAGEX(AAG_Stock, DIVIDE(AAG_Stock[Close]-AAG_Stock[Open], AAG_Stock[Open]))
+		lineageTag: b1efb32d-ddb1-46ca-88c0-43760383edab
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure Volatility = STDEVX.P(AAG_Stock, DIVIDE(AAG_Stock[Close]-AAG_Stock[Open], AAG_Stock[Open]))
+		lineageTag: bb089bbc-ebca-4d93-a856-170528c27239
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure '52W High' = CALCULATE(MAX(AAG_Stock[Close]), DATESINPERIOD(DateTable[Stock_Date], MAX(DateTable[Stock_Date]), -52, DAY))
+		lineageTag: 667eeeda-bafd-47fc-86fb-9c901b3a3c61
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Avg Volume' = AVERAGE(AAG_Stock[Volume])
+		lineageTag: 8e7dd904-bf0d-4ac5-9622-931de242cda2
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Total Volume' = SUM(AAG_Stock[Volume])
+		formatString: 0
+		lineageTag: 13dc36ba-843e-444f-80ca-20e84634c178
+
+	measure 'MA 50' = AVERAGEX(DATESINPERIOD(DateTable[Stock_Date], MAX(DateTable[Stock_Date]), -50, DAY), CALCULATE(AVERAGE(AAG_Stock[Close])))
+		lineageTag: 168409bd-64cd-4043-9c96-16fa305f490a
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'MA 200' = AVERAGEX(DATESINPERIOD(DateTable[Stock_Date], MAX(DateTable[Stock_Date]), -200, DAY), CALCULATE(AVERAGE(AAG_Stock[Close])))
+		lineageTag: 38614a7e-297c-4541-afda-36308e6ef242
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'YoY Growth %' =
+			
+			VAR CurrentYearClose = [Latest Close]
+			VAR PrevYearClose = CALCULATE([Latest Close], SAMEPERIODLASTYEAR(DateTable[Stock_Date]))
+			RETURN DIVIDE(CurrentYearClose - PrevYearClose, PrevYearClose)
+		lineageTag: b62c4d6f-9272-4394-b52f-9af0fadb5d2b
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Rank by Return' = RANKX(ALL(AAG_Stock[Company_id]), [Total Return %])
+		formatString: 0
+		lineageTag: 5de55bae-c089-43cf-a1ad-0b61d7ffe63f
+
+	measure 'Best Performer' =
+			
+			VAR TopCompany = TOPN(1, VALUES(AAG_Stock[Company_id]), [Total Return %], DESC)
+			RETURN CONCATENATEX(TopCompany, AAG_Stock[Company_id])
+		lineageTag: 31d2c9cb-3504-4218-8beb-5bdeb0dc1b86
+
+	measure 'Most Volatile Stock' =
+			
+			VAR TopVol = TOPN(1, VALUES(AAG_Stock[Company_id]), [Volatility], DESC)
+			RETURN CONCATENATEX(TopVol, AAG_Stock[Company_id])
+		lineageTag: 83283cd6-4bc9-431e-941e-4dc34fde71f7
+
+	measure 'Highest Avg Volume Company card 3' =
+			
+			VAR TopVolume = TOPN(1, VALUES(AAG_Stock[Company_id]), [Avg Volume], DESC)
+			RETURN CONCATENATEX(TopVolume, AAG_Stock[Company_id])
+		lineageTag: cb47d3d1-9a74-4d5e-8cce-539148b4433a
+
+	measure 'Highest Avg Volume Company' =
+			
+			VAR TopVolume = TOPN(1, VALUES(AAG_Stock[Company_id]), [Avg Volume], DESC)
+			RETURN CONCATENATEX(TopVolume, AAG_Stock[Company_id])
+		lineageTag: a6083047-0de1-4f4f-8535-32a9811b7048
+
+	measure 'Year Open Price' =
+			VAR FirstDay = MIN(AAG_Stock[Date])
+			RETURN CALCULATE(AVERAGE(AAG_Stock[Close]), AAG_Stock[Date] = FirstDay)
+		formatString: #,0.00
+		lineageTag: 20d82c1d-cf12-4438-99a8-7e01f5ede4f5
+
+	measure 'Year Close Price' =
+			VAR LastDay = MAX(AAG_Stock[Date])
+			RETURN CALCULATE(AVERAGE(AAG_Stock[Close]), AAG_Stock[Date] = LastDay)
+		formatString: #,0.00
+		lineageTag: 56aa07e7-2583-4db4-8784-201f9310427c
+
+	measure 'Year High' = MAX(AAG_Stock[High])
+		formatString: #,0.00
+		lineageTag: 378fee6b-4064-40be-a067-4c45ba3a6b44
+
+	measure 'Yearly Return %' = DIVIDE([Year Close Price] - [Year Open Price], [Year Open Price])
+		formatString: 0.0%
+		lineageTag: 0ae2d328-c2b2-4f92-94c9-35642a2f90a2
+
+	column Column
+		formatString: 0
+		lineageTag: 4bcc4610-63ec-40bb-8f10-18eda1ef99c3
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [Column]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Normalized Price' = calculated
+		mode: import
+		source = Row("Column", BLANK())
+
+	annotation PBI_Id = ef03dce682f9470db6a1789cb73d8f54
+
+	annotation 436ba87b-9c83-4389-a31b-ebd06a36be98 = {"Expression":""}
+

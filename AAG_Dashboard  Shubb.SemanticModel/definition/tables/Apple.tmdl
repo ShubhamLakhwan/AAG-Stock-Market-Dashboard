@@ -1,0 +1,97 @@
+table Apple
+	lineageTag: 9cdaff7a-fa43-414b-8e27-cf7e0a412677
+
+	column Open
+		dataType: double
+		lineageTag: b6664910-edb9-414e-b03d-3957aeef4133
+		summarizeBy: sum
+		sourceColumn: Open
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column High
+		dataType: double
+		lineageTag: 07230779-7d21-4073-abb9-70d7a806f5f1
+		summarizeBy: sum
+		sourceColumn: High
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Low
+		dataType: double
+		lineageTag: baf5dcbd-9142-4ad0-8f47-bab2c0ad7b15
+		summarizeBy: sum
+		sourceColumn: Low
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Close
+		dataType: double
+		lineageTag: 7c98696f-c72e-4068-9b7b-ef8751eb3122
+		summarizeBy: sum
+		sourceColumn: Close
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Adj Close'
+		dataType: double
+		lineageTag: 7783afc2-fd7d-4103-a4cd-54ea2bc5962e
+		summarizeBy: sum
+		sourceColumn: Adj Close
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Volume
+		dataType: int64
+		formatString: 0
+		lineageTag: 69a5cc28-627a-4a08-afc2-6ef230e73c05
+		summarizeBy: sum
+		sourceColumn: Volume
+
+		annotation SummarizationSetBy = Automatic
+
+	column Date
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: c8722bf4-6b1a-44eb-a1d4-93a9bf96bc8f
+		summarizeBy: none
+		sourceColumn: Date
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column Company_id
+		dataType: string
+		lineageTag: 7b43e409-c364-4bc7-9fb9-3c4bed18f9f0
+		summarizeBy: none
+		sourceColumn: Company_id
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Apple = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents("C:\Users\Dell\Desktop\POWER_BI Project\Apple.csv"),[Delimiter=",", Columns=7, Encoding=1252, QuoteStyle=QuoteStyle.None]),
+				    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"Open", type number}, {"High", type number}, {"Low", type number}, {"Close", type number}, {"Adj Close", type number}, {"Volume", Int64.Type}, {"Date", type date}}),
+				    #"Added Custom" = Table.AddColumn(#"Changed Type", "Company_id", each "Apple"),
+				    #"Reordered Columns" = Table.ReorderColumns(#"Added Custom",{"Company_id", "Open", "High", "Low", "Close", "Adj Close", "Volume", "Date"})
+				in
+				    #"Reordered Columns"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

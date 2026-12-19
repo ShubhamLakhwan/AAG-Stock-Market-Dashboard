@@ -1,0 +1,97 @@
+table Amazon
+	lineageTag: 84cb7da5-7350-4ff0-990b-8e70dc2eacd1
+
+	column Open
+		dataType: double
+		lineageTag: c0a8ed2d-0982-4365-a98f-5590a11fb35c
+		summarizeBy: sum
+		sourceColumn: Open
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column High
+		dataType: double
+		lineageTag: 959eebec-539e-46e7-949b-b2cebeac5513
+		summarizeBy: sum
+		sourceColumn: High
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Low
+		dataType: double
+		lineageTag: f642cb3b-61b5-49c2-b7ed-f74081c7a416
+		summarizeBy: sum
+		sourceColumn: Low
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Close
+		dataType: double
+		lineageTag: ae6add4f-b9b7-48c5-9139-07d33c4553a4
+		summarizeBy: sum
+		sourceColumn: Close
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Adj Close'
+		dataType: double
+		lineageTag: 44fa91bd-c1df-4891-8cee-3d833fb66a01
+		summarizeBy: sum
+		sourceColumn: Adj Close
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Volume
+		dataType: int64
+		formatString: 0
+		lineageTag: ff98ac61-66df-4ad5-91ae-8c137747cefe
+		summarizeBy: sum
+		sourceColumn: Volume
+
+		annotation SummarizationSetBy = Automatic
+
+	column Date
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: c3fc7550-4441-4bec-9853-9a04de4652fa
+		summarizeBy: none
+		sourceColumn: Date
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column Company_id
+		dataType: string
+		lineageTag: bf7554a3-e280-4e4b-953e-5cd84bc1a6bc
+		summarizeBy: none
+		sourceColumn: Company_id
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Amazon = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents("C:\Users\Dell\Desktop\POWER_BI Project\Amazon.csv"),[Delimiter=",", Columns=7, Encoding=1252, QuoteStyle=QuoteStyle.None]),
+				    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"Open", type number}, {"High", type number}, {"Low", type number}, {"Close", type number}, {"Adj Close", type number}, {"Volume", Int64.Type}, {"Date", type date}}),
+				    #"Added Custom" = Table.AddColumn(#"Changed Type", "Company_id", each "Amazon"),
+				    #"Reordered Columns" = Table.ReorderColumns(#"Added Custom",{"Company_id", "Open", "High", "Low", "Close", "Adj Close", "Volume", "Date"})
+				in
+				    #"Reordered Columns"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

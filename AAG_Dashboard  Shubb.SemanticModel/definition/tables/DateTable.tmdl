@@ -1,0 +1,42 @@
+table DateTable
+	lineageTag: be9fc12e-9823-440d-9e28-b1a8526cbd48
+
+	column Stock_Date
+		formatString: General Date
+		lineageTag: 414de97b-31e9-4643-8eb5-3afe907a5857
+		summarizeBy: none
+		sourceColumn: [Date]
+
+		variation Variation
+			isDefault
+			relationship: ec701850-6fac-401b-9c44-9f4bf5c1f518
+			defaultHierarchy: LocalDateTable_71135612-38a9-402e-941a-9907e55e4543.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+	column Year = YEAR(DateTable[Stock_Date])
+		formatString: 0
+		lineageTag: 5d910cd4-d717-4e60-acdc-0d7568d03947
+		summarizeBy: sum
+
+		annotation SummarizationSetBy = Automatic
+
+	column Month = FORMAT(DateTable[Stock_Date], "MMM")
+		lineageTag: 1ee94a04-d11c-4460-8f99-07ebffa228cd
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column MonthNum = MONTH(DateTable[Stock_Date])
+		formatString: 0
+		lineageTag: b9ffac4a-d005-4c7c-b83f-d60c9bbc63ad
+		summarizeBy: sum
+
+		annotation SummarizationSetBy = Automatic
+
+	partition DateTable = calculated
+		mode: import
+		source = CALENDAR(MIN(AAG_Stock[Date]), MAX(AAG_Stock[Date]))
+
+	annotation PBI_Id = 110758f0537140e4b602818bb4053ff7
+
